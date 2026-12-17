@@ -3,10 +3,6 @@ import Head from 'next/head'
 import Image from 'next/image'
 import { Box, Flex, Link, Text } from '@chakra-ui/react'
 
-// Drop a screenshot of the app in /public and set this path.
-// Example: '/images/kairo.png'
-const APP_SCREENSHOT = null
-
 const FONT =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 
@@ -55,7 +51,6 @@ const PhoneFrame = () => (
     bg="#111"
     borderRadius="42px"
     boxShadow="0 18px 50px rgba(0, 0, 0, 0.16)"
-    aria-label={APP_SCREENSHOT ? 'App preview' : 'App screenshot placeholder'}
   >
     <Box
       position="absolute"
@@ -67,27 +62,14 @@ const PhoneFrame = () => (
       overflow="hidden"
       bg="#f3f3f3"
     >
-      {APP_SCREENSHOT ? (
-        <Image
-          src={APP_SCREENSHOT}
-          alt="App screenshot"
-          fill
-          style={{ objectFit: 'cover' }}
-          sizes="280px"
-          priority
-        />
-      ) : (
-        <Flex h="100%" align="center" justify="center" px={6}>
-          <Text
-            fontFamily={FONT}
-            fontSize="sm"
-            color="#9a9a9a"
-            textAlign="center"
-          >
-            App screenshot
-          </Text>
-        </Flex>
-      )}
+      <Image
+        src="/images/kairo/home-year-view.png"
+        alt="Kairo's year view: every day of 2025 as a dot colored by mood"
+        fill
+        style={{ objectFit: 'cover' }}
+        sizes="280px"
+        priority
+      />
     </Box>
 
     <Box
@@ -112,7 +94,7 @@ const PhoneFrame = () => (
       bg="#111"
       borderRadius="full"
       zIndex={2}
-      opacity={APP_SCREENSHOT ? 0.85 : 0.35}
+      opacity={0.85}
     />
   </Box>
 )
@@ -125,7 +107,7 @@ const Home = () => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="description"
-          content="Maxi Guillermo — software, AI, and a calm personal calendar called Kairo."
+          content="Maxi Guillermo studied computer science, is becoming a registered nurse, and is building Kairo, an app for remembering how each day felt."
         />
       </Head>
 
@@ -159,29 +141,28 @@ const Home = () => {
               research
             </li>
             <li>
-              Studied Computer Science with a minor in Cybersecurity at{' '}
+              Studied computer science and minored in cybersecurity at{' '}
               <TextLink href="https://www.csulb.edu/" external>
                 CSU Long Beach
               </TextLink>
             </li>
-            <li>Currently studying to become a registered nurse</li>
+            <li>Now studying to become a registered nurse</li>
             <li>
               Building <TextLink href="/kairo">Kairo</TextLink>, an app for
-              remembering how each day felt, and a personal second brain with
-              agents, memory, and workflows
+              remembering how each day felt
             </li>
-            <li>Love learning about new AI technologies and infrastructure</li>
+            <li>Always learning about AI and the infrastructure behind it</li>
             <li>
-              Into crypto, investing, trading, and learning how markets work
+              Interested in Hyperliquid, goldenrice, gaming, design, food, and
+              music
             </li>
-            <li>Also into design, food, and music</li>
             <li>
-              Photos live in my <TextLink href="/gallery">gallery</TextLink>
+              Sharing photos in my <TextLink href="/gallery">gallery</TextLink>
             </li>
           </BulletList>
 
           <Text mt={8} mb={2}>
-            Some things I&apos;ve written:
+            Where to read me:
           </Text>
           <BulletList>
             <li>
@@ -235,7 +216,11 @@ const Home = () => {
             border="1px solid #d4d4d4"
             borderRadius="6px"
             textDecoration="none"
-            _hover={{ color: '#111', borderColor: '#111', textDecoration: 'none' }}
+            _hover={{
+              color: '#111',
+              borderColor: '#111',
+              textDecoration: 'none'
+            }}
           >
             Legacy site
           </Link>
