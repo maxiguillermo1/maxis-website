@@ -36,6 +36,9 @@ for (const file of files) {
 
   await fs.mkdir(outDir, { recursive: true });
 
+  const exists = await fs.access(outFile).then(() => true, () => false);
+  if (exists) continue;
+
   const image = sharp(file, { failOn: "none" });
 
   await image
