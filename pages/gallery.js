@@ -54,12 +54,12 @@ const Gallery = () => {
     return () => window.removeEventListener('resize', update)
   }, [])
 
-  // Each panel = 1/3 viewport width
-  const panelWidth = containerWidth ? containerWidth / 3 : 0
+  // Phones show one photo at a time; wider screens show its neighbors too.
+  const visiblePanels = containerWidth < 600 ? 1 : 3
+  const panelWidth = containerWidth / visiblePanels
 
   // Translate track so currentIndex sits in the CENTER panel.
-  // Center panel x starts at +panelWidth.
-  const translatePx = panelWidth ? panelWidth - currentIndex * panelWidth : 0
+  const translatePx = ((visiblePanels - 1) / 2 - currentIndex) * panelWidth
 
   // Reset index when switching categories
   useEffect(() => {
@@ -113,7 +113,7 @@ const Gallery = () => {
         draggable={false}
         decoding="async"
         loading={priority ? 'eager' : 'lazy'}
-        fetchpriority={priority ? 'high' : 'auto'}
+        fetchPriority={priority ? 'high' : 'auto'}
         style={{
           position: 'absolute',
           inset: 0,

@@ -12,7 +12,7 @@ import {
 
 const Writings = () => {
   const writings = [
-    { title: 'Coming Soon', date: 'Coming 2026', link: '#' },
+    { title: 'Coming soon' },
     // Add more writings here as you create them
     // Example format:
     // { title: 'My First Post', date: 'Jan 2025', link: '/writings/my-first-post', hasAsterisk: false },
@@ -83,17 +83,29 @@ const Writings = () => {
                   align="baseline"
                   flexWrap="wrap"
                 >
-                  <Link
-                    href={writing.link}
-                    fontSize={{ base: 'md', md: 'lg' }}
-                    color="blue.600"
-                    textDecoration="underline"
-                    fontFamily="sans-serif"
-                    _hover={{ opacity: 0.7 }}
-                  >
-                    {writing.title}
-                    {writing.hasAsterisk && '*'}
-                  </Link>
+                  {writing.link ? (
+                    <Link
+                      as={NextLink}
+                      href={writing.link}
+                      fontSize={{ base: 'md', md: 'lg' }}
+                      color="blue.600"
+                      textDecoration="underline"
+                      fontFamily="sans-serif"
+                      _hover={{ opacity: 0.7 }}
+                    >
+                      {writing.title}
+                      {writing.hasAsterisk && '*'}
+                    </Link>
+                  ) : (
+                    <Text
+                      as="span"
+                      fontSize={{ base: 'md', md: 'lg' }}
+                      color="black"
+                      fontFamily="sans-serif"
+                    >
+                      {writing.title}
+                    </Text>
+                  )}
                   <Text
                     as="span"
                     fontSize={{ base: 'sm', md: 'md' }}

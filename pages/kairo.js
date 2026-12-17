@@ -213,6 +213,7 @@ const versions = [
     description:
       'Kairo is a lightweight journaling app that helps daily reflection stay simple and visual. It brings mood tracking, habit check-ins, gentle reminders, and long-term goals into one quiet system so patterns are easier to notice without adding friction.',
     nextItems: [
+      'Rebuild Kairo as a native iPhone app, with Swift screens over a Rust core',
       'Tune the daily flow across moods, habits, goals, and reminders',
       'Improve performance on dense calendar and year overview views',
       'Refine sorting, empty states, and journal microcopy',
@@ -369,7 +370,7 @@ const Kairo = () => {
               Kairo
             </Heading>
 
-            <AnimatePresence exitBeforeEnter initial={false}>
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeVersion.id}
                 initial="hidden"
@@ -402,7 +403,7 @@ const Kairo = () => {
                       GitHub
                     </Link>
                     <Text fontSize={{ base: 'sm', md: 'md' }} color="black">
-                      React Native + Expo
+                      React Native, moving to Swift + Rust
                     </Text>
                     <Text fontSize={{ base: 'sm', md: 'md' }} color="black">
                       Private + offline-first
